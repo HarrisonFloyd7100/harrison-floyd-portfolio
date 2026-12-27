@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Spin the Reel — Harrison Floyd</title>
-  <meta name="description" content="How Harrison Floyd led programming and project management for Spin the Reel, a fishing roguelite built in Unreal Engine 5.6 with extensible gameplay systems and a data-driven content pipeline.">
+  <title>Spin The Reel | Harrison Floyd</title>
+  <meta name="description" content="How Harrison Floyd led programming and project management for Spin the Reel, a fishing roguelite built in Unreal Engine 5.6 with extensible gameplay systems and a data driven content pipeline.">
   <link rel="icon" href="media/joystick-icon.png" type="image/png">
   <script>
     try {
@@ -238,10 +238,10 @@
     <section class="cs-hero" aria-labelledby="project-title">
       <div class="cs-hero-copy">
         <p class="cs-label">UT Austin 3D Game Development Capstone · In development</p>
-        <h1 id="project-title">Spin the Reel<span class="brand-dot">.</span></h1>
+        <h1 id="project-title">Spin The Reel<span class="brand-dot">.</span></h1>
         <p class="cs-tag">A fishing roguelite where every cast is a gamble.</p>
         <p class="cs-role">Lead Programmer &amp; Project Manager</p>
-        <p class="cs-lede">I led programming and project management as our seven-person team took Spin the Reel from concept to a playable game in four months. I built its custom ability framework and data-driven content pipeline so our team could create, balance, and expand gameplay more efficiently.</p>
+        <p class="cs-lede">Over four months, our team of seven took Spin the Reel from an idea to a playable game. As lead programmer and project manager, I built many of the systems that let our team experiment with new gameplay ideas and quickly get them into the game.</p>
       </div>
       <figure class="cs-cover">
         <img src="media/STR_tile.png" alt="Spin the Reel project artwork" decoding="async" onerror="this.closest('figure').hidden=true">
@@ -269,7 +269,7 @@
       </div>
       <div class="cs-overview">
         <div>
-          <p>Players race against an escalating debt quota, catching fish through fast-paced minigames and investing in a rod, reel components, and trinkets that transform how each run plays. Every cast spins a customizable reel wheel, introducing another layer of risk, reward, and build strategy.</p>
+          <p>Players race against the clock to pay off increasingly expensive quotas. Catch fish through quick minigames and spend your earnings on rods, reel components, and trinkets to build something more powerful. Every cast spins a customizable reel wheel, so deciding which risks to take is part of building your rod.</p>
           <ol class="cs-loop" aria-label="Core gameplay loop">
             <li>Catch fish</li><li>Earn money</li><li>Build your rod</li><li>Meet quota</li>
           </ol>
@@ -309,25 +309,25 @@
     <section class="cs-section" id="engineering" aria-labelledby="engineering-title">
       <div class="cs-section-heading">
         <h2 id="engineering-title">Engineering for a game that can grow</h2>
-        <p>My biggest programming goal was to make the next gameplay idea easier to implement than the last. I designed reusable systems that support the roguelite's build variety without creating a new engineering bottleneck every time we add content.</p>
+        <p>One of my biggest goals was to make it as easy as possible for our team to try new gameplay ideas. A roguelite needs a lot of content, and I didn’t want us to have to rewrite existing systems every time we came up with a new item or ability.</p>
       </div>
 
       <div class="cs-grid-3" style="margin-bottom:32px">
         <article class="cs-card">
           <h3>Gameplay ability framework</h3>
-          <p>Custom event-driven architecture for passive stats, active effects, and item synergies.</p>
+          <p>A custom system that uses gameplay events to activate abilities and apply passive stats.</p>
           <p class="cs-proof">5 abilities implemented and debugged in under 45 minutes.</p>
           <a class="cs-more" href="#abilities">Technical breakdown ↓</a>
         </article>
         <article class="cs-card">
-          <h3>Data-driven content</h3>
-          <p>Spreadsheet-authored content, centralized data access, and runtime item instances.</p>
+          <h3>Data driven content</h3>
+          <p>Content defined in spreadsheets, with a shared interface for accessing data and creating items at runtime.</p>
           <p class="cs-proof">7 categories of content defined through data.</p>
           <a class="cs-more" href="#data">Technical breakdown ↓</a>
         </article>
         <article class="cs-card">
           <h3>Player &amp; fishing systems</h3>
-          <p>Component-based state management, casting physics, traversal, and player feedback.</p>
+          <p>Player and fishing state management, casting physics, traversal, and player feedback.</p>
           <p class="cs-proof">Shared resource logic for stamina and oxygen.</p>
           <a class="cs-more" href="#player">Technical breakdown ↓</a>
         </article>
@@ -335,8 +335,8 @@
 
       <article class="cs-feature" id="abilities" aria-labelledby="abilities-title">
         <div class="cs-feature-head">
-          <h3 id="abilities-title">A custom, event-driven gameplay ability system</h3>
-          <p>A roguelite needs a large and constantly changing library of effects. Every trinket, rod component, reel slice, and other ability-bearing item had to fit into a consistent system that could handle both passive modifiers and event-triggered effects.</p>
+          <h3 id="abilities-title">A custom gameplay ability system</h3>
+          <p>A roguelite needs a large and constantly changing library of effects. I wanted every trinket, rod component, and reel slice to use the same ability system, whether it modifies a passive stat or activates in response to a gameplay event.</p>
         </div>
         <div class="cs-feature-layout">
           <div class="cs-stack">
@@ -354,9 +354,9 @@
               <h4>What the architecture makes possible</h4>
               <ul class="cs-points">
                 <li><strong>One effect interface:</strong> implement abilities in C++ or Blueprints without redesigning the underlying framework.</li>
-                <li><strong>Data-defined scaling:</strong> designers set base values and scaling steps for item stacks or rarity.</li>
-                <li><strong>Decoupled gameplay systems:</strong> gameplay delegates signal events instead of hard-coding which abilities respond to them.</li>
-                <li><strong>Shared context:</strong> effects receive the data relevant to an event, such as a just-caught fish, and can modify it.</li>
+                <li><strong>Ability scaling:</strong> designers set base values and scaling steps for item stacks or rarity.</li>
+                <li><strong>Decoupled gameplay systems:</strong> gameplay delegates signal events instead of specifying which abilities respond in the gameplay code.</li>
+                <li><strong>Shared context:</strong> effects receive the data relevant to an event, such as a fish the player just caught, and can modify it.</li>
               </ul>
             </div>
           </div>
@@ -365,7 +365,7 @@
             <div class="cs-flow">
               <div class="cs-node"><strong>Gameplay event</strong><span>Delegate + trigger type + context data</span></div>
               <span class="cs-arrow" aria-hidden="true">↓</span>
-              <div class="cs-node cs-central"><strong>AbilityManager</strong><span>Central game-instance subsystem</span></div>
+              <div class="cs-node cs-central"><strong>AbilityManager</strong><span>Central Game Instance Subsystem</span></div>
               <div class="cs-branches">
                 <div>
                   <span class="cs-arrow" aria-hidden="true">↓</span>
@@ -393,7 +393,7 @@
             </div>
             <div>
               <h4>Passive versus active effects</h4>
-              <p>The <code>PassiveStatManager</code>, another game-instance subsystem, owns the shared <code>PassiveStatStruct</code> and applies relevant modifiers to a trigger's context. Active effects use a common <code>AbilityEffectBaseClass</code>: declare supported trigger types, then implement <code>ActivateAbility(ContextStruct)</code>.</p>
+              <p>The <code>PassiveStatManager</code>, another Game Instance Subsystem, owns the shared <code>PassiveStatStruct</code> and applies relevant modifiers to a trigger's context. Active effects use a common <code>AbilityEffectBaseClass</code>: declare supported trigger types, then implement <code>ActivateAbility(ContextStruct)</code>.</p>
             </div>
             <div>
               <h4>Designer → programmer handoff</h4>
@@ -419,23 +419,23 @@
 
       <article class="cs-feature" id="data" aria-labelledby="data-title">
         <div class="cs-feature-head">
-          <h3 id="data-title">Data-driven design, built for designers</h3>
+          <h3 id="data-title">Data driven design, built for designers</h3>
           <p>Instead of asking designers to manually build content in Unreal or edit C++, I established a pipeline where they can author and balance content in Google Sheets, export a CSV, and import it into the game as a DataTable.</p>
         </div>
         <div class="cs-feature-layout">
           <div class="cs-stack">
             <div class="cs-card">
-              <h4>Seven data-defined content categories</h4>
+              <h4>Seven categories of content defined through data</h4>
               <p>Fish, trinkets, rods, components, dialogue, reel slices, and abilities.</p>
               <p class="cs-proof">Designers can define and balance content independently of the underlying implementation.</p>
             </div>
             <div class="cs-card">
               <h4>Why this matters to production</h4>
               <ul class="cs-points">
-                <li><strong>Faster iteration:</strong> balance changes live in one familiar authoring workflow.</li>
+                <li><strong>Faster iteration:</strong> designers can make balance changes directly in the spreadsheet.</li>
                 <li><strong>Fewer dependencies:</strong> designers can add content that uses existing gameplay implementations without waiting for a programmer.</li>
                 <li><strong>Shared data access:</strong> inventory, loot, shops, and abilities all retrieve content through the same interface.</li>
-                <li><strong>Separation of concerns:</strong> raw authored data and runtime objects are represented by different structs.</li>
+                <li><strong>Separation of concerns:</strong> raw content definitions and runtime objects are represented by different structs.</li>
               </ul>
             </div>
           </div>
@@ -464,18 +464,18 @@
             </div>
             <div>
               <h4><code>DataTableManager</code></h4>
-              <p>A game-instance subsystem that registers table asset paths, checks that tables load correctly, and exposes centralized queries for specific or random entries.</p>
+              <p>A Game Instance Subsystem that registers table asset paths, checks that tables load correctly, and exposes centralized queries for specific or random entries.</p>
             </div>
             <div>
               <h4><code>InstanceStructs.h</code></h4>
-              <p>Defines runtime representations, including a shared base item struct and type-specific structs. Conversion helpers construct instances directly from their data definitions.</p>
+              <p>Defines runtime representations, including a shared base item struct and structs for each type of item. Conversion helpers construct instances directly from their data definitions.</p>
             </div>
           </div>
         </details>
         <!-- DATA EVIDENCE: Add a real screenshot of your spreadsheet (hide sensitive content).
         <figure class="cs-media">
           <img src="media/STR_data-sheet.png" alt="Spin the Reel gameplay content spreadsheet" loading="lazy">
-          <figcaption>Our spreadsheet-based workflow for authoring and balancing game content.</figcaption>
+          <figcaption>How we use spreadsheets to create and balance game content.</figcaption>
         </figure>
         -->
       </article>
@@ -483,14 +483,14 @@
       <article class="cs-feature" id="player" aria-labelledby="player-title">
         <div class="cs-feature-head">
           <h3 id="player-title">Player controller &amp; fishing mechanics</h3>
-          <p>Fishing is the action players repeat throughout every run. I built the controller and fishing flow to integrate movement, state-dependent animations, hook physics, and immediate player feedback.</p>
+          <p>Fishing is the action players repeat throughout every run. I built the controller and fishing flow to integrate movement, animations that respond to changes in state, hook physics, and immediate player feedback.</p>
         </div>
         <div class="cs-grid-2">
           <div class="cs-card">
-            <h4>Component-based fishing state</h4>
+            <h4>Managing fishing state in a separate component</h4>
             <ul class="cs-points">
               <li>Separate general player state from detailed fishing state in a dedicated component attached to the player.</li>
-              <li>Use fishing-specific state for animation and gameplay logic.</li>
+              <li>Use the fishing state for animation and gameplay logic.</li>
               <li>Handle hook launch physics within that component.</li>
             </ul>
           </div>
@@ -498,7 +498,7 @@
             <h4>Casting as a skill check</h4>
             <ul class="cs-points">
               <li>Connect the player's charge state to a responsive casting meter.</li>
-              <li>Reward well-timed releases with a perfect-cast window.</li>
+              <li>Reward players for releasing the cast at the right time.</li>
               <li>Combine casting and fishing minigames into a repeatable action with room for mastery.</li>
             </ul>
           </div>
@@ -508,14 +508,14 @@
           </div>
           <div class="cs-card">
             <h4>Feedback and player readability</h4>
-            <p>I created the casting, stamina, and oxygen indicators and helped shape the HUD and interaction UI, keeping the player's resource state visible during a time-pressured run.</p>
+            <p>I created the casting, stamina, and oxygen indicators and helped shape the HUD and interaction UI, keeping the player's resource state visible while racing to meet a quota.</p>
           </div>
         </div>
         <!-- PLAYER & MINIGAMES: Replace paths and uncomment individual figures.
         <div class="cs-grid-2">
           <figure class="cs-media">
             <video controls playsinline preload="metadata"><source src="media/STR_casting.mp4" type="video/mp4"></video>
-            <figcaption>Charged casting and the perfect-cast timing window.</figcaption>
+            <figcaption>Charged casting and the timing window for a perfect cast.</figcaption>
           </figure>
           <figure class="cs-media">
             <video controls playsinline preload="metadata"><source src="media/STR_minigames.mp4" type="video/mp4"></video>
@@ -538,7 +538,7 @@
       <dl class="cs-table">
         <div class="cs-system">
           <dt>Quota manager</dt>
-          <dd>A dedicated game-instance subsystem manages the current quota and timer, broadcasts success and failure through delegates, and provides a centralized interface for UI and abilities to pause, resume, or modify time.</dd>
+          <dd>A dedicated Game Instance Subsystem manages the current quota and timer, broadcasts success and failure through delegates, and provides a centralized interface for UI and abilities to pause, resume, or modify time.</dd>
         </div>
         <div class="cs-system">
           <dt>Reel customization</dt>
@@ -546,7 +546,7 @@
         </div>
         <div class="cs-system">
           <dt>Randomized loot</dt>
-          <dd>Created chest logic that selects an item category, samples that category using rarity-weighted probabilities, and lets the player collect the resulting item into their inventory.</dd>
+          <dd>Created chest logic that selects an item category, samples that category using probabilities based on item rarity, and lets the player collect the resulting item into their inventory.</dd>
         </div>
         <div class="cs-system">
           <dt>Shops</dt>
@@ -554,7 +554,7 @@
         </div>
         <div class="cs-system">
           <dt>UI and player feedback</dt>
-          <dd>Built the quota, timer, money, resource meters, pickup prompts, transient notifications, shop UI, and slice-swapping interface. I also contributed to the layout and visual consistency of much of the game's UI.</dd>
+          <dd>Built the quota, timer, money, resource meters, pickup prompts, transient notifications, shop UI, and interface for swapping slices. I also contributed to the layout and visual consistency of much of the game's UI.</dd>
         </div>
         <div class="cs-system">
           <dt>Game design</dt>
@@ -582,15 +582,15 @@
     <section class="cs-section" id="leadership" aria-labelledby="leadership-title">
       <div class="cs-section-heading">
         <h2 id="leadership-title">Leading development across disciplines</h2>
-        <p>Spin the Reel was my first sustained, multi-month game development project. Alongside my engineering work, I served as project manager for a team of seven: myself, four other programmers, an artist, and a sound designer.</p>
+        <p>Spin the Reel was my first game development project spanning an entire semester. Alongside my engineering work, I served as project manager for a team of seven: myself, four other programmers, an artist, and a sound designer.</p>
       </div>
       <div class="cs-grid-2">
         <article class="cs-card">
           <h3>Project management</h3>
           <ul class="cs-points">
-            <li>Set sprint goals and milestones throughout the four-month capstone.</li>
+            <li>Set sprint goals and milestones throughout the four months of development.</li>
             <li>Maintained a Trello board of tasks, owners, and progress.</li>
-            <li>Held regular check-ins to identify issues and keep work on track.</li>
+            <li>Checked in regularly with teammates to identify issues and keep work on track.</li>
             <li>Led candid conversations about what was working and where the team needed to improve.</li>
           </ul>
         </article>
@@ -600,7 +600,7 @@
             <li>Led programming while other programmers owned minigames, UI, and additional gameplay systems.</li>
             <li>Built common interfaces that enabled teammates to contribute without tightly coupling their work to mine.</li>
             <li>Contributed to design alongside a teammate who focused on fish and built most of the playable level.</li>
-            <li>Worked as part of a cross-disciplinary team, integrating programming, art, sound, and design into a playable experience.</li>
+            <li>Worked with our artist, sound designer, and programmers to bring all of our work together into a playable game.</li>
           </ul>
         </article>
       </div>
@@ -618,7 +618,7 @@
         <div class="cs-result-copy">
           <p>At our public capstone showcase, students, casual players, and industry professionals played the game. Roguelite fans recognized the potential of the build system and wanted to see more. Players unfamiliar with the genre sometimes needed time to understand the loop, but the approachable minigames kept them engaged.</p>
           <p>For me, the biggest result was seeing both experienced game developers and casual players genuinely enjoy the experience and express interest in a finished version.</p>
-          <p><strong>What I took away:</strong> extensible code is only valuable if it helps the team create a better game. This project taught me how to connect technical decisions, content production, playtesting, and development priorities over a full semester.</p>
+          <p><strong>What I took away:</strong> I got to see firsthand how the systems I wrote affected the rest of the team. Making it easier for us to create and test new ideas meant we could spend more time figuring out what actually made the game fun.</p>
         </div>
       </div>
     </section>
@@ -631,19 +631,19 @@
       <div class="cs-grid-2">
         <article class="cs-card">
           <h3>More expressive movement</h3>
-          <p>Small, vertically layered islands need more than basic running and jumping. I'm exploring fast climbing and short bursts of gliding to make reaching high ground and recovering from missed jumps feel natural.</p>
+          <p>Our small islands with lots of verticality need more than basic running and jumping. I'm exploring fast climbing and short bursts of gliding to make reaching high ground and recovering from missed jumps feel natural.</p>
         </article>
         <article class="cs-card">
           <h3>More consistent casting</h3>
           <p>Refine hook launch behavior so slight differences in release timing don't produce drastically different flight times. Better casts should feel rewarding, not cost players extra time under a tight quota.</p>
         </article>
         <article class="cs-card">
-          <h3>Expand the build space</h3>
+          <h3>More ways to build your rod</h3>
           <p>Use the existing data and ability frameworks to grow the library of fish, gear, effects, and build combinations. Continue iterating on the difficulty curve and player progression.</p>
         </article>
         <article class="cs-card">
-          <h3>Polish and onboarding</h3>
-          <p>Improve onboarding for players new to roguelites, refine presentation and feedback through playtesting, and prepare the game for a full release.</p>
+          <h3>Polish and introducing new players</h3>
+          <p>Make it easier for players unfamiliar with roguelites to understand the game, improve player feedback through more playtesting, and work toward a full release.</p>
         </article>
       </div>
       <p class="cs-note" style="margin-top:18px">Updated December 2026. A new gameplay trailer and downloadable Windows and macOS builds are planned.</p>
