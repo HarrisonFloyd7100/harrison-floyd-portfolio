@@ -1,109 +1,608 @@
 <!DOCTYPE html>
-<html lang="en"><head><title>Freeze the Devil — Harrison Floyd</title><meta name="description" content="Freeze the Devil. Game development, robotics, and cloud systems by Harrison Floyd."><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="media/joystick-icon.png" type="image/png"><link rel="stylesheet" href="assets/style.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('hf-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}</script><script src="assets/site.js" defer></script></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><img src="media/joystick-icon.png" alt="" width="25" height="25" onerror="this.hidden=true"><span>Harrison Floyd<span class="brand-dot">.</span></span></a><nav aria-label="Main navigation"><a href="index.html#projects" aria-current="page">Work</a><a href="about.html">About</a><a href="resume.html">Résumé</a></nav><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme"><span class="theme-icon" aria-hidden="true">◐</span><span class="theme-label">Dark mode</span></button></div></header><main id="main"><div class="project-intro"><div class="page-heading"><a class="back-link" href="index.html#projects">← All projects</a><p class="eyebrow">Godot · Game jam</p><h1>Freeze the Devil<span class="brand-dot">.</span></h1><p class="page-summary">Travel through time. Set the chain reaction. Refreeze hell.</p></div><figure class="project-cover"><img src="media/FTD_tile.png" alt="Freeze the Devil project image" decoding="async"></figure></div><section class="project-section" id="freeze-the-devil-content"><div class="col"><div class="panel project-panel" id="freeze-the-devil">
-        <p class="project-context">Godot · GDScript · Timeline state management · Signal-driven gameplay · Bomb chain reactions · Boss mechanics<br>Texas Game Jam 2026 · UT Austin · September 25–27, 2026<br>Godot · Team of three · Jam theme: Chain Reaction</p>
-        <div class="project-actions">
-          <a class="btn" href="https://kemblebee.itch.io/freezethedevil" target="_blank" rel="noopener">Play on itch.io</a>
-          <a class="btn" href="https://youtu.be/TJ-0jGYwcN4" target="_blank" rel="noopener">Watch gameplay demo</a>
-        </div>
-        <div class="project-columns"><div class="project-copy"><div class="field">
-          <h4>The game</h4>
-          <p>A puzzle platformer built over a weekend for Texas Game Jam 2026. You play as a little ice cube descending into hell to refreeze the Devil before he escapes his icy prison and makes hell hot again.</p>
-          <p>A magic kalimba lets you travel between a frozen past and a fiery present. Arrange ice blocks and dynamite in the past, then shift to the present: ice blocks become fire points that ignite bombs. Set up a chain reaction to clear the level and descend deeper into hell.</p>
-        </div>
-        <div class="field">
-          <h4>My contributions</h4>
-          <ul>
-            <li><strong>Player movement:</strong> Designed and implemented a responsive platforming controller for navigating the levels.</li>
-            <li><strong>Time travel and world state:</strong> Implemented a past/present system where changes in the past directly alter the present, while actions in the present leave the past unchanged.</li>
-            <li><strong>Bomb chain reactions:</strong> Built bombs that detonate on contact with flames, detect nearby bombs, and trigger further explosions.</li>
-            <li><strong>Kalimba input and coordination:</strong> Built an instrument that recognizes specific input patterns as songs and coordinates time shifts across the player, level objects, music, and background.</li>
-            <li><strong>Water as a traversal mechanic:</strong> Adapted an existing visual-water tool so water lifts the player in the past, creating a route that disappears in the hot present.</li>
-            <li><strong>Scoring and levels:</strong> Implemented a points manager that persists across level transitions, along with tile mapping.</li>
-            <li><strong>Boss encounter:</strong> Implemented a full boss fight with multiple phases, projectiles, and parries.</li>
-          </ul>
-        </div>
-        </div><div class="project-visuals"><div class="field">
-          <h4>Time travel, music, and chain reactions</h4>
-          <p>The gameplay demonstration shows how playing a kalimba melody changes the timeline and how bomb placement determines whether an explosion chain succeeds. An initial arrangement falls short; a complete chain then demonstrates the solution.</p>
-        </div>
-        <figure class="project-media">
-          <video id="freezeTimeDemo" controls playsinline preload="metadata" src="media/Freeze-The-Devil-Time-Shift-Demo.mp4" aria-label="Time shifting and bomb chains · approximately 1:30" aria-describedby="freezeTimeDemoCaption">
-            Your browser does not support embedded video.
-          </video>
-          <figcaption id="freezeTimeDemoCaption"><strong>Time shifting and bomb chains · approximately 1:30</strong> — A short chain fails to reach the next bomb, followed by a successful chain after the arrangement is changed.</figcaption>
-          <p class="media-link"><a href="media/Freeze-The-Devil-Time-Shift-Demo.mp4" target="_blank" rel="noopener">Open video directly</a></p>
-          <p class="media-error" role="status" hidden></p>
-        </figure>
-        </div></div><details class="project-details"><summary>Code showcase: timelines, kalimba input, and bomb chains</summary><div class="project-details-body"><div class="field">
-          <h4>The central technical challenge</h4>
-          <p>The two timelines need to preserve different world states while maintaining a one-way relationship: changing the past changes the present, but changing the present cannot rewrite the past. That rule connects object placement, fire, bomb explosions, and traversal into a single puzzle system.</p>
-          <p>The kalimba serves as the player's interface to this system, coordinating the gameplay and presentation changes when a song triggers a time shift.</p>
-        </div>
-        <div class="project-gallery"><figure class="project-media code-media freeze-media">
-          <a href="media/freeze-the-devil-time-state.png" target="_blank" rel="noopener" aria-label="View time-state code at full size">
-            <img src="media/freeze-the-devil-time-state.png" alt="Freeze the Devil: time-state code" loading="lazy" decoding="async">
-          </a>
-          <figcaption><strong>Time-state code</strong> — Stores past and present positions separately. Returning to the past preserves the present position; changing the past beyond a movement tolerance resets the present position to match. A signal reports whether the past changed.</figcaption>
-          <p class="media-link"><a href="media/freeze-the-devil-time-state.png" target="_blank" rel="noopener">View full-size image</a></p>
-        </figure>
-        <figure class="project-media code-media freeze-media">
-          <a href="media/freeze-the-devil-kalimba-songs.png" target="_blank" rel="noopener" aria-label="View kalimba song definitions at full size">
-            <img src="media/freeze-the-devil-kalimba-songs.png" alt="Freeze the Devil: kalimba song definitions" loading="lazy" decoding="async">
-          </a>
-          <figcaption><strong>Kalimba song definitions</strong> — Five-note sequences define the songs for the past, present, faster time, and normal time.</figcaption>
-          <p class="media-link"><a href="media/freeze-the-devil-kalimba-songs.png" target="_blank" rel="noopener">View full-size image</a></p>
-        </figure>
-        <figure class="project-media code-media freeze-media">
-          <a href="media/freeze-the-devil-kalimba-input.png" target="_blank" rel="noopener" aria-label="View kalimba input and signals at full size">
-            <img src="media/freeze-the-devil-kalimba-input.png" alt="Freeze the Devil: kalimba input and signals" loading="lazy" decoding="async">
-          </a>
-          <figcaption><strong>Kalimba input and signals</strong> — Collects directional notes while the instrument button is held, matches the sequence against the songs, and emits the corresponding time-shift or speed signal before clearing the input.</figcaption>
-          <p class="media-link"><a href="media/freeze-the-devil-kalimba-input.png" target="_blank" rel="noopener">View full-size image</a></p>
-        </figure>
-        </div><div class="field">
-          <h4>Bomb behavior and scene structure</h4>
-          <p>The explosion method and bomb scene show how detection areas, object state, and deferred calls work together to produce a chain reaction without repeatedly triggering the same bomb.</p>
-        </div>
-        <div class="project-gallery"><figure class="project-media code-media freeze-media">
-          <a href="media/freeze-the-devil-bomb-explode.png" target="_blank" rel="noopener" aria-label="View bomb explosions and chain reactions at full size">
-            <img src="media/freeze-the-devil-bomb-explode.png" alt="Freeze the Devil: bomb explosions and chain reactions" loading="lazy" decoding="async">
-          </a>
-          <figcaption><strong>Bomb explosions and chain reactions</strong> — An exploded guard prevents repeated detonations. The bomb freezes, disables its collision, hides its sprite, and plays its sound before checking overlapping bodies. Deferred explode calls propagate the chain to nearby bombs and other supported objects.</figcaption>
-          <p class="media-link"><a href="media/freeze-the-devil-bomb-explode.png" target="_blank" rel="noopener">View full-size image</a></p>
-        </figure>
-        <figure class="project-media code-media freeze-media">
-          <a href="media/freeze-the-devil-bomb-scene.png" target="_blank" rel="noopener" aria-label="View bomb scene and detection areas at full size">
-            <img src="media/freeze-the-devil-bomb-scene.png" alt="Freeze the Devil: bomb scene and detection areas" loading="lazy" decoding="async">
-          </a>
-          <figcaption><strong>Bomb scene and detection areas</strong> — The scene separates the smaller trigger area from the larger circular explosion area, alongside the physical collision shape, sprites, audio player, and time-state component.</figcaption>
-          <p class="media-link"><a href="media/freeze-the-devil-bomb-scene.png" target="_blank" rel="noopener">View full-size image</a></p>
-        </figure>
-        </div></div></details><details class="project-details"><summary>Boss demonstration and planned improvements</summary><div class="project-details-body"><div class="project-columns"><div class="project-copy"><div class="field">
-          <h4>Boss encounter — current jam build</h4>
-          <p>The boss demonstration shows a quick finish: one parry and two dynamite explosions defeat the boss through both phases. This also exposes a balancing issue in the jam build: damage can bypass the intended second-phase encounter.</p>
-        </div>
-        <div class="field">
-          <h4>What I would improve next</h4>
-          <p>The jam build demonstrates the core systems, but playtesting exposed several areas I want to refine:</p>
-          <ul>
-            <li><strong>Block movement and puzzle recovery:</strong> Blocks can stick to the ground and become unpushable from certain directions. I would investigate collision clearance and ground friction, test a small floor buffer, and add a pull interaction so players have more ways to recover a block's position.</li>
-            <li><strong>Audio lifecycle:</strong> Some voice lines replay when a level restarts after death. I would centralize shared audio in a persistent manager and track which voice lines have already played, separating replayable sound effects from one-time dialogue.</li>
-            <li><strong>Boss readability and progression:</strong> The second-phase attack needs a visible cue. I would add a clear visual telegraph, revise damage and phase-transition handling so two dynamite explosions cannot bypass the second phase, and refine parry timing and feedback.</li>
-          </ul>
-        </div>
-        </div><div class="project-visuals"><figure class="project-media">
-          <video id="freezeBossDemo" controls playsinline preload="metadata" src="media/Freeze-The-Devil-Boss-Demo.mp4" aria-label="Boss fight: parry and dynamite" aria-describedby="freezeBossDemoCaption">
-            Your browser does not support embedded video.
-          </video>
-          <figcaption id="freezeBossDemoCaption"><strong>Boss fight: parry and dynamite</strong> — A short run demonstrating projectile parrying and explosive damage, including the current phase-skip issue.</figcaption>
-          <p class="media-link"><a href="media/Freeze-The-Devil-Boss-Demo.mp4" target="_blank" rel="noopener">Open video directly</a></p>
-          <p class="media-error" role="status" hidden></p>
-        </figure>
-        </div></div></div></details><details class="project-details"><summary>Team and asset credits</summary><div class="project-details-body"><div class="field">
-          <h4>Team and asset credits</h4>
-          <p>Created with Kemblebee and Tokani as Crowbar Games. My contributions above focus on gameplay systems; full team and external-asset credits are available on the <a href="https://itch.io/jam/texas-game-jam-2026/rate/5057981" target="_blank" rel="noopener">jam submission</a>.</p>
-          <p>The water mechanic builds on a water-class base by Jesse Madyson (Mostly Mad Productions), which I adapted for platforming and time travel.</p>
-        </div>
-      </div></details></div>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freeze the Devil | Harrison Floyd</title>
+  <meta name="description" content="Gameplay programming by Harrison Floyd for Freeze the Devil, a Godot puzzle platformer built for Texas Game Jam 2026. Time travel, chain reactions, player movement, and boss mechanics.">
+  <link rel="icon" href="media/joystick-icon.png" type="image/png">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('hf-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (e) {
+      document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+  </script>
+  <!-- Minimal fallbacks for previewing this file away from the existing portfolio.
+       The site's shared stylesheet takes precedence over these. -->
+  <style>
+    html { color-scheme: light; }
+    html[data-theme="dark"] { color-scheme: dark; }
+    body { margin: 0; background: #f7f8f7; color: #182321; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    html[data-theme="dark"] body { background: #151a19; color: #edf2ef; }
+    .site-header, footer { border-bottom: 1px solid rgba(127,127,127,.25); }
+    .nav-wrap, footer { max-width: 1160px; margin: auto; padding: 18px 24px; display: flex; align-items: center; gap: 24px; justify-content: space-between; }
+    .nav-wrap nav, .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
+    .brand { display: inline-flex; gap: 8px; align-items: center; font-weight: 750; }
+    .site-header a, footer a { color: inherit; text-decoration: none; }
+    .theme-toggle { font: inherit; color: inherit; border: 1px solid rgba(127,127,127,.35); border-radius: 8px; background: transparent; cursor: pointer; padding: 8px 12px; }
+    footer { border-top: 1px solid rgba(127,127,127,.25); border-bottom: 0; flex-wrap: wrap; }
+    footer p { margin: 4px 0 0; font-size: .9rem; }
+    .skip-link { position: absolute; left: 1rem; top: -5rem; padding: 12px; z-index: 100; background: Canvas; color: CanvasText; }
+    .skip-link:focus { top: 1rem; }
+    @media (max-width: 620px) { .nav-wrap { flex-wrap: wrap; gap: 12px; padding: 14px 18px; } .nav-wrap nav { order: 3; width: 100%; } }
+  </style>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js" defer onerror="window.hfCaseSiteScriptMissing = true"></script>
+  <!--
+    CASE STUDY DESIGN SYSTEM
+    All page-specific styles are scoped to .case-study, so other portfolio
+    pages are unaffected. Reuse this layout on future project pages by
+    extracting this style block to assets/case-study.css.
 
-    </div></section><aside class="next-project"><span class="eyebrow">Keep exploring</span><a href="smaller-unreal-projects.html">Smaller Unreal Projects <span aria-hidden="true">→</span></a></aside></main><footer><div><a class="footer-name" href="index.html">Harrison Floyd<span class="brand-dot">.</span></a><p>Games, systems, and things that move.</p></div><div class="footer-links"><a href="mailto:harrisonfloyd05@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/hfloyd" target="_blank" rel="noopener">LinkedIn ↗</a><span>© <span id="year"></span></span></div></footer><div class="toast" id="toast" role="status" hidden></div></body></html>
+    MEDIA: Existing project images, videos, and their paths are retained.
+  -->
+  <style>
+    .case-study {
+      --cs-ink: #182c2b;
+      --cs-muted: #52635e;
+      --cs-accent: #16715e;
+      --cs-accent-strong: #0b5c4c;
+      --cs-paper: #ffffff;
+      --cs-soft: #edf5f0;
+      --cs-line: #d9e3df;
+      --cs-dark: #173a32;
+      --cs-on-dark: #f3f9f5;
+      --cs-on-dark-muted: #bddecf;
+      --cs-radius: 16px;
+      --cs-measure: 68ch;
+      color: var(--cs-ink);
+      max-width: 1184px;
+      width: 100%;
+      margin-inline: auto;
+      padding: 32px 32px 58px;
+      box-sizing: border-box;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    html[data-theme="dark"] .case-study {
+      --cs-ink: #ecf3ef;
+      --cs-muted: #b0c2b9;
+      --cs-accent: #83d1af;
+      --cs-accent-strong: #9ce5c4;
+      --cs-paper: #1c2522;
+      --cs-soft: #22342d;
+      --cs-line: #3c5148;
+      --cs-dark: #1b3b31;
+      --cs-on-dark: #f3f9f5;
+      --cs-on-dark-muted: #c2e5d5;
+    }
+    .case-study *, .case-study *::before, .case-study *::after { box-sizing: border-box; }
+    .case-study [hidden] { display: none !important; }
+    .case-study :where(h1,h2,h3,h4,p,ul,ol,figure,dl,dd) { margin: 0; }
+    .case-study :where(h1,h2,h3,h4) { color: inherit; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
+    .case-study h1 { font-size: clamp(2.8rem, 6.1vw, 5.1rem); font-weight: 780; letter-spacing: -.065em; }
+    .case-study h2 { font-size: clamp(1.7rem, 3.1vw, 2.45rem); font-weight: 730; }
+    .case-study h3 { font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 700; }
+    .case-study h4 { font-size: 1rem; font-weight: 720; }
+    .case-study p { color: var(--cs-muted); }
+    .case-study p + p { margin-top: .65rem; }
+    .case-study strong { color: var(--cs-ink); font-weight: 700; }
+    .case-study a { color: var(--cs-accent); text-decoration: none; }
+    .case-study a:hover { text-decoration: underline; text-underline-offset: .22em; }
+    .case-study :is(a,summary):focus-visible { outline: 2px solid var(--cs-accent); outline-offset: 5px; border-radius: 4px; }
+    .case-study code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .85em; overflow-wrap: anywhere; color: inherit; background: var(--cs-soft); padding: .14em .3em; border-radius: 4px; }
+    .case-study .cs-label { font-size: .76rem; font-weight: 750; text-transform: uppercase; letter-spacing: .085em; color: var(--cs-accent); line-height: 1.4; }
+    .case-study .cs-back { display: inline-block; font-size: .9rem; font-weight: 650; margin-bottom: 24px; }
+    .case-study .cs-section { padding-block: 38px; border-top: 1px solid var(--cs-line); scroll-margin-top: 100px; }
+    .case-study .cs-section-heading { display: grid; gap: 9px; margin-bottom: 24px; }
+    .case-study .cs-section-heading > p { max-width: var(--cs-measure); }
+    .case-study .cs-hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px,4vw,48px); align-items: center; padding: 6px 0 32px; }
+    .case-study .cs-hero:has(.cs-cover[hidden]) { grid-template-columns: 1fr; }
+    .case-study .cs-hero-copy { display: grid; gap: 16px; min-width: 0; }
+    .case-study .cs-hero-copy .cs-tag { font-size: 1.4rem; font-weight: 620; color: var(--cs-ink); letter-spacing: -.025em; max-width: 35ch; line-height: 1.35; }
+    .case-study .cs-hero-copy .cs-lede { max-width: 57ch; font-size: 1.04rem; }
+    .case-study .cs-role { display: flex; gap: 8px; align-items: center; font-weight: 710; color: var(--cs-ink); }
+    .case-study .cs-role::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--cs-accent); flex: none; }
+    .case-study .cs-cover { min-width: 0; border: 1px solid var(--cs-line); border-radius: var(--cs-radius); overflow: hidden; background: var(--cs-soft); margin: 0; }
+    .case-study .cs-cover img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: contain; }
+    .case-study .cs-facts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 18px 0 24px; border-top: 1px solid var(--cs-line); }
+    .case-study .cs-facts > div { padding: 0 20px; border-left: 1px solid var(--cs-line); min-width: 0; }
+    .case-study .cs-facts > div:first-child { padding-left: 0; border-left: 0; }
+    .case-study .cs-facts dt { color: var(--cs-muted); font-size: .76rem; font-weight: 720; text-transform: uppercase; letter-spacing: .065em; }
+    .case-study .cs-facts dd { color: var(--cs-ink); font-size: 1rem; font-weight: 690; margin-top: .2rem; }
+    .case-study .cs-jumps { display: flex; gap: 10px 24px; flex-wrap: wrap; padding: 15px 0 22px; border-top: 1px solid var(--cs-line); }
+    .case-study .cs-jumps a { font-size: .9rem; font-weight: 650; }
+    .case-study .cs-grid-2, .case-study .cs-grid-3 { display: grid; gap: 16px; align-items: stretch; }
+    .case-study .cs-grid-2 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .case-study .cs-grid-3 { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .case-study .cs-card { min-width: 0; background: var(--cs-paper); border: 1px solid var(--cs-line); border-radius: var(--cs-radius); padding: 22px; display: grid; align-content: start; gap: 9px; }
+    .case-study .cs-card p { font-size: .96rem; }
+    .case-study .cs-card .cs-proof { font-size: .85rem; padding-top: 10px; margin-top: 3px; border-top: 1px solid var(--cs-line); color: var(--cs-accent); font-weight: 680; }
+    .case-study .cs-card .cs-more { justify-self: start; font-size: .86rem; font-weight: 650; margin-top: 4px; }
+    .case-study .cs-overview { display: grid; grid-template-columns: 1.05fr 1fr; gap: 32px; align-items: start; }
+    .case-study .cs-overview > div { display: grid; gap: 14px; }
+    .case-study .cs-loop { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 9px; }
+    .case-study .cs-loop li { border: 1px solid var(--cs-line); border-radius: 10px; padding: 12px 8px; text-align: center; background: var(--cs-soft); color: var(--cs-ink); font-size: .83rem; font-weight: 680; position: relative; }
+    .case-study .cs-loop li:not(:last-child)::after { content: "›"; position: absolute; top: 50%; right: -8px; transform: translate(50%,-50%); z-index: 1; color: var(--cs-accent); font-size: 1.2rem; background: var(--cs-paper); border-radius: 50%; width: 15px; line-height: 15px; }
+    .case-study .cs-snapshot { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; overflow: hidden; border: 1px solid var(--cs-line); border-radius: var(--cs-radius); background: var(--cs-line); }
+    .case-study .cs-snapshot > div { background: var(--cs-paper); padding: 19px; min-width: 0; display: grid; gap: 3px; align-content: start; }
+    .case-study .cs-snapshot dt { font-size: 1.75rem; line-height: 1.1; letter-spacing: -.045em; font-weight: 750; color: var(--cs-ink); }
+    .case-study .cs-snapshot dd { font-size: .85rem; color: var(--cs-muted); }
+    .case-study .cs-feature { scroll-margin-top: 100px; display: grid; gap: 20px; }
+    .case-study .cs-feature + .cs-feature { margin-top: 42px; padding-top: 38px; border-top: 1px solid var(--cs-line); }
+    .case-study .cs-feature-head { display: grid; gap: 9px; }
+    .case-study .cs-feature-head p { max-width: var(--cs-measure); }
+    .case-study .cs-feature-layout { display: grid; grid-template-columns: 1.08fr .92fr; gap: 20px; align-items: stretch; }
+    .case-study .cs-feature-layout > * { min-width: 0; }
+    .case-study .cs-stack { display: grid; gap: 14px; align-content: start; }
+    .case-study .cs-metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; padding: 22px; border-radius: var(--cs-radius); background: var(--cs-dark); color: var(--cs-on-dark); }
+    .case-study .cs-metrics .cs-metric { min-width: 0; }
+    .case-study .cs-metrics .cs-metric + .cs-metric { border-left: 1px solid #7da59470; padding-left: 18px; }
+    .case-study .cs-metrics strong { display: block; font-size: clamp(1.6rem,3vw,2.55rem); font-weight: 760; line-height: 1.12; color: var(--cs-on-dark); letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+    .case-study .cs-metrics p { font-size: .86rem; color: var(--cs-on-dark-muted); margin-top: 7px; }
+    .case-study .cs-points { display: grid; gap: 10px; list-style: none; padding: 0; }
+    .case-study .cs-points li { color: var(--cs-muted); padding-left: 16px; position: relative; min-width: 0; }
+    .case-study .cs-points li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; background: var(--cs-accent); border-radius: 50%; }
+    .case-study .cs-diagram { margin: 0; min-width: 0; border: 1px solid var(--cs-line); border-radius: var(--cs-radius); padding: 20px; background: var(--cs-paper); display: grid; gap: 14px; align-content: start; }
+    .case-study .cs-diagram figcaption { font-size: .81rem; color: var(--cs-muted); line-height: 1.5; }
+    .case-study .cs-flow { display: grid; gap: 0; list-style: none; padding: 0; }
+    .case-study .cs-node { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--cs-line); border-radius: 9px; background: var(--cs-soft); text-align: center; line-height: 1.38; }
+    .case-study .cs-node strong { font-size: .94rem; overflow-wrap: anywhere; }
+    .case-study .cs-node span { color: var(--cs-muted); font-size: .78rem; }
+    .case-study .cs-node.cs-central { border: 1px solid var(--cs-accent); }
+    .case-study .cs-arrow { display: block; text-align: center; line-height: 1.2; color: var(--cs-accent); font-size: 1.15rem; font-weight: 700; padding: 2px 0; }
+    .case-study .cs-branches { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+    .case-study .cs-branches > div { display: grid; align-content: start; min-width: 0; }
+    .case-study .cs-branches .cs-node { height: 100%; padding: 10px 6px; }
+    .case-study .cs-flow-out { background: none; border-style: dashed; }
+    .case-study .cs-detail { border: 1px solid var(--cs-line); border-radius: 12px; background: var(--cs-paper); padding: 1px 18px; }
+    .case-study .cs-detail > summary { cursor: pointer; list-style-position: outside; margin-left: 17px; padding: 15px 0; color: var(--cs-accent); font-weight: 700; font-size: .95rem; }
+    .case-study .cs-detail[open] > summary { border-bottom: 1px solid var(--cs-line); }
+    .case-study .cs-detail-body { display: grid; gap: 16px; padding: 18px 0 20px; }
+    .case-study .cs-detail-body > div { display: grid; gap: 6px; }
+    .case-study .cs-detail-body p { font-size: .94rem; }
+    .case-study .cs-detail-body .cs-example { border-left: 3px solid var(--cs-accent); border-radius: 3px; padding: 10px 15px; background: var(--cs-soft); }
+    .case-study .cs-table { display: grid; border-top: 1px solid var(--cs-line); }
+    .case-study .cs-system { display: grid; grid-template-columns: minmax(145px, .42fr) 1fr; gap: 18px; padding: 15px 0; border-bottom: 1px solid var(--cs-line); align-items: start; }
+    .case-study .cs-system dt { font-weight: 720; color: var(--cs-ink); }
+    .case-study .cs-system dd { color: var(--cs-muted); font-size: .94rem; }
+    .case-study .cs-note { padding: 13px 15px; color: var(--cs-muted); background: var(--cs-soft); border-radius: 9px; font-size: .88rem; }
+    .case-study .cs-result { display: grid; grid-template-columns: minmax(0,.56fr) 1fr; gap: 24px; align-items: stretch; }
+    .case-study .cs-result-number { display: grid; gap: 8px; align-content: center; padding: 24px; border-radius: var(--cs-radius); background: var(--cs-dark); color: var(--cs-on-dark); }
+    .case-study .cs-result-number strong { font-size: clamp(3rem,6vw,4.5rem); color: var(--cs-on-dark); line-height: 1; letter-spacing: -.065em; font-variant-numeric: tabular-nums; }
+    .case-study .cs-result-number p { color: var(--cs-on-dark-muted); font-size: .94rem; }
+    .case-study .cs-result-copy { display: grid; gap: 12px; align-content: start; }
+    .case-study .cs-media { display: grid; gap: 8px; margin: 0; min-width: 0; }
+    .case-study .cs-media :is(img,video) { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--cs-line); background: var(--cs-soft); }
+    .case-study .cs-media figcaption { color: var(--cs-muted); font-size: .83rem; }
+    .case-study .cs-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    .case-study .cs-button { display: inline-flex; align-items: center; padding: 10px 14px; border-radius: 8px; background: var(--cs-dark); color: var(--cs-on-dark); font-weight: 650; font-size: .9rem; }
+    .case-study .cs-next { border-top: 1px solid var(--cs-line); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-weight: 680; }
+    @media (max-width: 850px) {
+      .case-study { padding: 24px 24px 46px; }
+      .case-study .cs-hero { grid-template-columns: 1fr 1fr; gap: 20px; }
+      .case-study .cs-feature-layout, .case-study .cs-overview { grid-template-columns: 1fr; }
+      .case-study .cs-grid-3 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 620px) {
+      .case-study { padding: 21px 17px 38px; }
+      .case-study .cs-hero, .case-study .cs-grid-2, .case-study .cs-grid-3, .case-study .cs-result { grid-template-columns: 1fr; }
+      .case-study .cs-section { padding-block: 29px; }
+      .case-study .cs-cover { max-width: 480px; }
+      .case-study .cs-facts { grid-template-columns: 1fr; padding: 5px 0 14px; gap: 0; }
+      .case-study .cs-facts > div { display: grid; grid-template-columns: 100px 1fr; gap: 10px; align-items: baseline; padding: 9px 0; border-left: 0; }
+      .case-study .cs-facts dd { margin-top: 0; }
+      .case-study .cs-card, .case-study .cs-diagram { padding: 17px; }
+      .case-study .cs-system { grid-template-columns: 1fr; gap: 4px; }
+      .case-study .cs-snapshot > div { padding: 16px; }
+      .case-study .cs-hero-copy .cs-tag { font-size: 1.23rem; }
+      .case-study .cs-metrics { padding: 17px; gap: 10px; }
+      .case-study .cs-metrics .cs-metric + .cs-metric { padding-left: 12px; }
+      .case-study .cs-loop { gap: 6px; }
+      .case-study .cs-loop li { padding: 10px 3px; font-size: .75rem; }
+    }
+    @media print {
+      .case-study { --cs-ink: #111; --cs-muted: #333; --cs-accent: #165b49; --cs-paper: #fff; --cs-soft: #f1f4f2; --cs-line: #ccc; }
+      .case-study .cs-card, .case-study .cs-diagram, .case-study .cs-result-number { break-inside: avoid; }
+      .case-study .cs-jumps, .case-study .cs-next, .theme-toggle { display: none; }
+    }
+
+    /* Freeze the Devil: media, buttons, and timeline diagram */
+    .case-study .cs-button-secondary {
+      background: var(--cs-paper);
+      color: var(--cs-accent);
+      border: 1px solid var(--cs-line);
+    }
+    .case-study .cs-button { border: 1px solid transparent; }
+    .case-study .cs-button-secondary { border-color: var(--cs-line); }
+    .case-study .cs-highlight-grid { margin-bottom: 30px; }
+    .case-study .cs-timeline-branches { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .case-study .cs-timeline-branches > div { min-width: 0; display: grid; grid-template-rows: auto 1fr; }
+    .case-study .cs-branch-label { text-align: center; color: var(--cs-accent); font-size: .86rem; font-weight: 700; padding: 5px 0; }
+    .case-study .cs-branch-label span { display: block; font-size: 1.15rem; line-height: 1; }
+    .case-study .cs-node-past { background: #eaf3fa; border-color: #bdd9ed; }
+    .case-study .cs-node-present { background: #faeee6; border-color: #e7c8b2; }
+    html[data-theme="dark"] .case-study .cs-node-past { background: #243746; border-color: #476a86; }
+    html[data-theme="dark"] .case-study .cs-node-present { background: #3b2d28; border-color: #785746; }
+    .case-study .cs-media.project-media { width: 100%; max-width: none; min-width: 0; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; align-content: start; }
+    .case-study .cs-media > a { display: block; min-width: 0; }
+    .case-study .cs-media :is(img,video) { max-width: 100%; object-fit: contain; }
+    .case-study .cs-media video { aspect-ratio: 16 / 9; background: #111; }
+    .case-study .cs-media figcaption { margin: 0; line-height: 1.55; }
+    .case-study .cs-media .media-link { font-size: .82rem; margin: 0; }
+    .case-study .cs-media.cs-code-single { max-width: 850px; justify-self: center; }
+    .case-study .cs-detail-body > .cs-grid-2 { gap: 16px; }
+    .case-study .cs-boss-layout { align-items: start; }
+    .case-study .cs-credits { padding-bottom: 20px; }
+    .case-study .cs-credits .cs-section-heading { margin: 0; }
+    .case-study .cs-credits h2 { font-size: 1.35rem; }
+    @media (max-width: 620px) {
+      .case-study .cs-loop { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+      .case-study .cs-loop li { font-size: .83rem; padding: 9px 5px; }
+      .case-study .cs-loop li:nth-child(2)::after { content: "↓"; right: 50%; top: auto; bottom: -13px; transform: translate(50%,0); }
+      .case-study .cs-loop li:nth-child(3) { grid-row: 2; grid-column: 2; }
+      .case-study .cs-loop li:nth-child(3)::after { content: "‹"; right: auto; left: -8px; transform: translate(-50%,-50%); }
+      .case-study .cs-loop li:nth-child(4) { grid-row: 2; grid-column: 1; }
+      .case-study .cs-timeline-branches { gap: 8px; }
+      .case-study .cs-timeline-branches .cs-node { padding: 10px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="media/joystick-icon.png" alt="" width="25" height="25" onerror="this.hidden=true">
+        <span>Harrison Floyd<span class="brand-dot">.</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#projects" aria-current="page">Work</a>
+        <a href="about.html">About</a>
+        <a href="resume.html">Résumé</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="case-study">
+    <a class="cs-back" href="index.html#projects">← All projects</a>
+
+    <section class="cs-hero" aria-labelledby="project-title">
+      <div class="cs-hero-copy">
+        <p class="cs-label">Texas Game Jam 2026 · Chain Reaction</p>
+        <h1 id="project-title">Freeze the Devil<span class="brand-dot">.</span></h1>
+        <p class="cs-tag">Travel through time. Set the chain reaction. Refreeze hell.</p>
+        <p class="cs-role">Gameplay Programmer</p>
+        <p class="cs-lede">Over one weekend, our team of three built a puzzle platformer around time travel and chain reactions. I programmed the systems that let players manipulate two versions of the world, set up chains of explosions, and use those same mechanics in a boss fight.</p>
+        <div class="cs-actions">
+          <a class="cs-button" href="https://kemblebee.itch.io/freezethedevil" target="_blank" rel="noopener">Play on itch.io ↗</a>
+          <a class="cs-button cs-button-secondary" href="https://youtu.be/TJ-0jGYwcN4" target="_blank" rel="noopener">Watch gameplay ↗</a>
+        </div>
+      </div>
+      <figure class="cs-cover">
+        <img src="media/FTD_tile.png" alt="Freeze the Devil project artwork" decoding="async" onerror="this.closest('figure').hidden=true">
+      </figure>
+    </section>
+
+    <dl class="cs-facts" aria-label="Project details">
+      <div><dt>Technology</dt><dd>Godot · GDScript</dd></div>
+      <div><dt>Team</dt><dd>3 developers · Crowbar Games</dd></div>
+      <div><dt>Development</dt><dd>September 25 to 27, 2026 · UT Austin</dd></div>
+    </dl>
+
+    <nav class="cs-jumps" aria-label="On this page">
+      <a href="#game">The game</a>
+      <a href="#engineering">Engineering highlights</a>
+      <a href="#boss">Boss encounter</a>
+      <a href="#systems">Other contributions</a>
+      <a href="#next">What I would improve</a>
+    </nav>
+
+    <section class="cs-section" id="game" aria-labelledby="game-title">
+      <div class="cs-section-heading">
+        <h2 id="game-title">Solve puzzles by changing the past</h2>
+      </div>
+      <div class="cs-overview">
+        <div>
+          <p>You play as a little ice cube descending into hell to refreeze the Devil before he escapes. Your magic kalimba lets you switch between a frozen past and a fiery present.</p>
+          <ol class="cs-loop" aria-label="Core puzzle sequence">
+            <li>Frozen past</li>
+            <li>Arrange blocks and bombs</li>
+            <li>Shift to present</li>
+            <li>Trigger a chain</li>
+          </ol>
+          <p>Ice blocks become sources of fire in the present. By moving ice and dynamite into the right positions in the past, players can create a chain of explosions that clears a path deeper into hell.</p>
+        </div>
+        <div>
+          <figure class="cs-media project-media">
+            <video id="freezeTimeDemo" controls playsinline preload="metadata" src="media/Freeze-The-Devil-Time-Shift-Demo.mp4" aria-label="Time shifting and bomb chains, approximately 1 minute 30 seconds" aria-describedby="freezeTimeDemoCaption">
+              Your browser does not support embedded video.
+            </video>
+            <figcaption id="freezeTimeDemoCaption"><strong>Time shifting and bomb chains · 1:30</strong><br>The first setup falls short of the next bomb. Rearranging the objects in the past allows the full chain to succeed.</figcaption>
+            <p class="media-link"><a href="media/Freeze-The-Devil-Time-Shift-Demo.mp4" target="_blank" rel="noopener">Open video directly ↗</a></p>
+            <p class="media-error" role="status" hidden></p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="engineering" aria-labelledby="engineering-title">
+      <div class="cs-section-heading">
+        <h2 id="engineering-title">Gameplay systems I built</h2>
+        <p>The fun of this project for me was getting several mechanics to work together. Time travel had to affect physics objects, puzzle solutions, traversal, and even the music, all within the time constraints of a game jam.</p>
+      </div>
+      <div class="cs-grid-3 cs-highlight-grid">
+        <article class="cs-card">
+          <h3>Time travel and world state</h3>
+          <p>Track the past and present separately, while making changes in the past carry forward.</p>
+          <p class="cs-proof">State management across two versions of the world.</p>
+          <a class="cs-more" href="#timelines">Technical breakdown ↓</a>
+        </article>
+        <article class="cs-card">
+          <h3>Chain reactions</h3>
+          <p>Reusable bombs that ignite, detect nearby objects, and propagate explosions.</p>
+          <p class="cs-proof">Physics interactions, deferred calls, and managing object state.</p>
+          <a class="cs-more" href="#bombs">Technical breakdown ↓</a>
+        </article>
+        <article class="cs-card">
+          <h3>Boss encounter</h3>
+          <p>A boss fight with two phases, projectiles, parries, and explosive damage.</p>
+          <p class="cs-proof">Combat programming that builds on the core puzzle mechanics.</p>
+          <a class="cs-more" href="#boss">See the encounter ↓</a>
+        </article>
+      </div>
+
+      <article class="cs-feature" id="timelines" aria-labelledby="timelines-title">
+        <div class="cs-feature-head">
+          <h3 id="timelines-title">Keeping two timelines in sync</h3>
+          <p>One of the most interesting problems was making time travel behave intuitively. Moving something in the past should change its position in the present, but moving something in the present should never rewrite the past.</p>
+        </div>
+        <div class="cs-feature-layout">
+          <div class="cs-stack">
+            <div class="cs-card">
+              <h4>How I handled object state</h4>
+              <ul class="cs-points">
+                <li><strong>Separate positions:</strong> objects store their positions in the past and present independently.</li>
+                <li><strong>Movement tolerance:</strong> a meaningful change in the past resets the object's present position to match.</li>
+                <li><strong>State preservation:</strong> if the player leaves the past without moving an object beyond that tolerance, the object can return to its saved present position.</li>
+              </ul>
+              <p class="cs-proof">The same rule gives designers a consistent foundation for building puzzles across both timelines.</p>
+            </div>
+            <div class="cs-card">
+              <h4>Using the kalimba to coordinate the game</h4>
+              <p>I built an input system that collects notes while the instrument button is held and checks them against predefined songs. When a song matches, Godot signals let the player, objects, music, and background respond to the time shift. The songs also support changes in the speed of time.</p>
+            </div>
+          </div>
+
+          <figure class="cs-diagram" aria-labelledby="timeline-diagram-title">
+            <h4 id="timeline-diagram-title">Returning to the present</h4>
+            <div class="cs-flow">
+              <div class="cs-node"><strong>Enter the frozen past</strong><span>Save the object's present position</span></div>
+              <span class="cs-arrow" aria-hidden="true">↓</span>
+              <div class="cs-node cs-central"><strong>Did the object's past position change beyond the tolerance?</strong></div>
+              <div class="cs-timeline-branches">
+                <div>
+                  <span class="cs-branch-label"><span aria-hidden="true">↓</span> No</span>
+                  <div class="cs-node cs-node-past"><strong>Restore saved present position</strong><span>Preserve earlier actions in the present</span></div>
+                </div>
+                <div>
+                  <span class="cs-branch-label"><span aria-hidden="true">↓</span> Yes</span>
+                  <div class="cs-node cs-node-present"><strong>Reset present position</strong><span>Match the new position in the past</span></div>
+                </div>
+              </div>
+            </div>
+            <figcaption>Moving an object in the past can change its future. Simply switching timelines does not erase progress in the present.</figcaption>
+          </figure>
+        </div>
+
+        <details class="cs-detail">
+          <summary>Explore the time travel and kalimba code</summary>
+          <div class="cs-detail-body">
+            <figure class="cs-media project-media code-media freeze-media cs-code-single">
+              <a href="media/freeze-the-devil-time-state.png" target="_blank" rel="noopener" aria-label="View time state code at full size">
+                <img src="media/freeze-the-devil-time-state.png" alt="GDScript for storing and updating object positions across timelines" loading="lazy" decoding="async" onerror="this.hidden=true">
+              </a>
+              <figcaption><strong>Time state component</strong><br>The component stores positions for both timelines, compares movement against a tolerance, and emits a signal reporting whether the past changed.</figcaption>
+              <p class="media-link"><a href="media/freeze-the-devil-time-state.png" target="_blank" rel="noopener">View full size ↗</a></p>
+            </figure>
+            <div class="cs-grid-2">
+              <figure class="cs-media project-media code-media freeze-media">
+                <a href="media/freeze-the-devil-kalimba-songs.png" target="_blank" rel="noopener" aria-label="View kalimba song definitions at full size">
+                  <img src="media/freeze-the-devil-kalimba-songs.png" alt="GDScript defining the four kalimba songs" loading="lazy" decoding="async" onerror="this.hidden=true">
+                </a>
+                <figcaption><strong>Song definitions</strong><br>Sequences of five notes define the songs for traveling to the past, returning to the present, speeding up time, and restoring normal speed.</figcaption>
+                <p class="media-link"><a href="media/freeze-the-devil-kalimba-songs.png" target="_blank" rel="noopener">View full size ↗</a></p>
+              </figure>
+              <figure class="cs-media project-media code-media freeze-media">
+                <a href="media/freeze-the-devil-kalimba-input.png" target="_blank" rel="noopener" aria-label="View kalimba input and signals at full size">
+                  <img src="media/freeze-the-devil-kalimba-input.png" alt="GDScript for collecting notes, matching a sequence and emitting signals" loading="lazy" decoding="async" onerror="this.hidden=true">
+                </a>
+                <figcaption><strong>Input and signals</strong><br>Collects directional inputs, compares the sequence with the known songs, emits the corresponding signal, and clears the input.</figcaption>
+                <p class="media-link"><a href="media/freeze-the-devil-kalimba-input.png" target="_blank" rel="noopener">View full size ↗</a></p>
+              </figure>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <article class="cs-feature" id="bombs" aria-labelledby="bombs-title">
+        <div class="cs-feature-head">
+          <h3 id="bombs-title">Building a chain reaction out of individual objects</h3>
+          <p>Rather than scripting a particular solution for each puzzle, I built a bomb that reacts to its surroundings. The same bomb scene can be placed throughout the game, with the chain determined by how the player arranges the objects.</p>
+        </div>
+        <div class="cs-feature-layout">
+          <div class="cs-stack">
+            <div class="cs-card">
+              <h4>What happens when a bomb explodes?</h4>
+              <ul class="cs-points">
+                <li><strong>Detect ignition:</strong> a small trigger area detects contact with fire, while a larger area determines which objects the explosion reaches.</li>
+                <li><strong>Guard against repeated explosions:</strong> once the bomb detonates, its state prevents other bombs from triggering it again.</li>
+                <li><strong>Propagate the chain:</strong> check the overlapping bodies and use deferred calls to trigger nearby bombs and other supported objects.</li>
+                <li><strong>Update the scene:</strong> freeze the bomb, disable its collision, hide the sprite, and play its sound.</li>
+              </ul>
+              <p class="cs-proof">This lets each bomb handle its own behavior, even when several explosions trigger one another.</p>
+            </div>
+          </div>
+          <figure class="cs-diagram" aria-labelledby="bomb-diagram-title">
+            <h4 id="bomb-diagram-title">Explosion logic</h4>
+            <div class="cs-flow">
+              <div class="cs-node"><strong>Flame or nearby explosion</strong><span>Trigger the bomb</span></div>
+              <span class="cs-arrow" aria-hidden="true">↓</span>
+              <div class="cs-node cs-central"><strong>Has it already exploded?</strong><span>If yes, exit without detonating again</span></div>
+              <span class="cs-arrow" aria-hidden="true">↓</span>
+              <div class="cs-node"><strong>Detonate</strong><span>Mark as exploded, update physics and presentation</span></div>
+              <span class="cs-arrow" aria-hidden="true">↓</span>
+              <div class="cs-node"><strong>Check explosion area</strong><span>Find nearby objects</span></div>
+              <span class="cs-arrow" aria-hidden="true">↓</span>
+              <div class="cs-node cs-flow-out"><strong>Defer the next explosion calls</strong><span>Each bomb follows the same logic</span></div>
+            </div>
+            <figcaption>Separating ignition from explosion range gives each bomb predictable behavior while allowing the chain to grow.</figcaption>
+          </figure>
+        </div>
+        <details class="cs-detail">
+          <summary>Explore the explosion code and Godot scene</summary>
+          <div class="cs-detail-body cs-grid-2">
+            <figure class="cs-media project-media code-media freeze-media">
+              <a href="media/freeze-the-devil-bomb-explode.png" target="_blank" rel="noopener" aria-label="View bomb explosion code at full size">
+                <img src="media/freeze-the-devil-bomb-explode.png" alt="GDScript for an explosion guard, overlapping bodies and deferred explosion calls" loading="lazy" decoding="async" onerror="this.hidden=true">
+              </a>
+              <figcaption><strong>Explosion method</strong><br>The guard prevents duplicate detonations, and the overlap check propagates the chain using deferred calls.</figcaption>
+              <p class="media-link"><a href="media/freeze-the-devil-bomb-explode.png" target="_blank" rel="noopener">View full size ↗</a></p>
+            </figure>
+            <figure class="cs-media project-media code-media freeze-media">
+              <a href="media/freeze-the-devil-bomb-scene.png" target="_blank" rel="noopener" aria-label="View bomb scene and detection areas at full size">
+                <img src="media/freeze-the-devil-bomb-scene.png" alt="Godot bomb scene with separate ignition and explosion detection areas" loading="lazy" decoding="async" onerror="this.hidden=true">
+              </a>
+              <figcaption><strong>Bomb scene</strong><br>Separate detection areas, physical collision, sprites, audio, and the time state component make up a reusable bomb.</figcaption>
+              <p class="media-link"><a href="media/freeze-the-devil-bomb-scene.png" target="_blank" rel="noopener">View full size ↗</a></p>
+            </figure>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <section class="cs-section" id="boss" aria-labelledby="boss-title">
+      <div class="cs-section-heading">
+        <h2 id="boss-title">Bringing the mechanics into a boss fight</h2>
+      </div>
+      <div class="cs-feature-layout cs-boss-layout">
+        <div class="cs-stack">
+          <p>I wanted to build an encounter that involved more than simply making it to the next puzzle. I programmed a boss with two phases, projectile attacks, a parry mechanic, and support for dealing damage with dynamite.</p>
+          <div class="cs-card">
+            <h3>Combat programming</h3>
+            <ul class="cs-points">
+              <li>Manage the boss's behavior across two phases.</li>
+              <li>Implement projectile attacks and give the player an opportunity to parry.</li>
+              <li>Integrate the existing dynamite mechanic into the encounter.</li>
+            </ul>
+            <p class="cs-proof">The fight builds on mechanics players already know, while introducing a new challenge.</p>
+          </div>
+          <p class="cs-note">The jam build also exposed an issue with phase transitions: two dynamite explosions can deal enough damage to bypass the intended second phase. That's one of the first things I would address if we revisited the game.</p>
+        </div>
+        <figure class="cs-media project-media">
+          <video id="freezeBossDemo" controls playsinline preload="metadata" src="media/Freeze-The-Devil-Boss-Demo.mp4" aria-label="Boss fight showing projectile parrying and dynamite damage" aria-describedby="freezeBossDemoCaption">
+            Your browser does not support embedded video.
+          </video>
+          <figcaption id="freezeBossDemoCaption"><strong>Boss fight: parry and dynamite</strong><br>One parry and two dynamite explosions defeat the boss in the jam build, also revealing the issue with phase transitions.</figcaption>
+          <p class="media-link"><a href="media/Freeze-The-Devil-Boss-Demo.mp4" target="_blank" rel="noopener">Open video directly ↗</a></p>
+          <p class="media-error" role="status" hidden></p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cs-section" id="systems" aria-labelledby="systems-title">
+      <div class="cs-section-heading">
+        <h2 id="systems-title">Other gameplay contributions</h2>
+      </div>
+      <dl class="cs-table">
+        <div class="cs-system">
+          <dt>Player movement</dt>
+          <dd>Designed and programmed the platforming controller, giving players the movement they need to position objects and navigate the levels.</dd>
+        </div>
+        <div class="cs-system">
+          <dt>Water and traversal</dt>
+          <dd>Adapted an existing visual water system to lift the player in the frozen past, creating traversal routes that disappear in the present. This made another part of the environment interact with the time travel mechanic.</dd>
+        </div>
+        <div class="cs-system">
+          <dt>Scoring and levels</dt>
+          <dd>Built a points manager that preserves the player's score across level transitions and contributed to tile mapping.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="cs-section" id="next" aria-labelledby="next-title">
+      <div class="cs-section-heading">
+        <h2 id="next-title">What I would improve next</h2>
+        <p>I'm proud that our team created a playable game in one weekend, especially one where time travel affects so many different mechanics. Given more time, I'd focus on making those interactions more reliable and easier for players to understand.</p>
+      </div>
+      <div class="cs-grid-3">
+        <article class="cs-card">
+          <h3>Block movement</h3>
+          <p>Blocks can stick to the ground, leaving players struggling to finish a puzzle. I'd test lower ground friction and more collision clearance, then add the ability to pull blocks so players can recover from mistakes.</p>
+        </article>
+        <article class="cs-card">
+          <h3>Audio management</h3>
+          <p>Some voice lines replay when a level restarts. I'd move shared audio management into a persistent system that remembers which dialogue has played, while keeping ordinary sound effects repeatable.</p>
+        </article>
+        <article class="cs-card">
+          <h3>Boss encounter</h3>
+          <p>Add a visible cue for the second phase attack, prevent explosive damage from skipping the intended phase, and refine the parry timing and feedback.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cs-section cs-credits" aria-labelledby="credits-title">
+      <div class="cs-section-heading">
+        <h2 id="credits-title">Team and credits</h2>
+        <p>Created with Kemblebee and Tokani as Crowbar Games. The water mechanic builds on a base water class by Jesse Madyson (Mostly Mad Productions), which I adapted for our game. Full credits are available on our <a href="https://itch.io/jam/texas-game-jam-2026/rate/5057981" target="_blank" rel="noopener">jam submission ↗</a>.</p>
+      </div>
+    </section>
+
+    <aside class="cs-next" aria-label="Next project">
+      <a href="index.html#projects">← All projects</a>
+      <a href="smaller-unreal-projects.html">Next project: Smaller Unreal Projects →</a>
+    </aside>
+  </main>
+
+
+  <footer>
+    <div>
+      <a class="footer-name" href="index.html">Harrison Floyd<span class="brand-dot">.</span></a>
+      <p>Games, systems, and things that move.</p>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:harrisonfloyd05@gmail.com">Email ↗</a>
+      <a href="https://www.linkedin.com/in/hfloyd" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <span>© <span id="year"></span></span>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script>
+    // Standalone preview only: the shared site script owns theme behavior in the live portfolio.
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!window.hfCaseSiteScriptMissing) return;
+      var root = document.documentElement;
+      var button = document.getElementById('themeToggle');
+      var label = button.querySelector('.theme-label');
+      function updateLabel() {
+        var dark = root.dataset.theme === 'dark';
+        label.textContent = dark ? 'Light mode' : 'Dark mode';
+        button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+      updateLabel();
+      button.addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('hf-theme', root.dataset.theme); } catch (e) {}
+        updateLabel();
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>
